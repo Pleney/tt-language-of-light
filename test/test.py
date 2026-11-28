@@ -74,10 +74,10 @@ async def test_demo_message(dut):
     """Built-in message comes out as light, starting with the 'first' marker."""
     await start(dut, mode=MODE_DEMO)
     text = ""
-    for _ in range(6):
+    for _ in range(17):
         text += chr(await read_light_frame(dut))
     dut._log.info(f"decoded light: {text!r}")
-    assert text == "HELLO "
+    assert text == "Hey, it's Pranay "
 
 
 @cocotb.test()
@@ -89,7 +89,7 @@ async def test_demo_echo_and_marker(dut):
     echoed = await uart_recv(dut, 20 * FAST_SYM_NS)
     assert chr(echoed) == "H"
     echoed = await uart_recv(dut, 20 * FAST_SYM_NS)
-    assert chr(echoed) == "E"
+    assert chr(echoed) == "e"
 
 
 @cocotb.test()
@@ -160,7 +160,7 @@ async def test_wide_mode(dut):
         text += chr(int(dut.uio_out.value))
         await Timer(FAST_SYM_NS, unit="ns")
         assert int(dut.uio_out.value) == 0, "gap symbol should be dark"
-    assert text == "HELLO"
+    assert text == "Hey, "
 
 
 @cocotb.test()

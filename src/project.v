@@ -86,30 +86,27 @@ module tt_um_pranay_lol (
   // Byte sources
   // ------------------------------------------------------------------
   // Built-in message (edit freely, keep MSG_LEN in sync)
-  localparam MSG_LEN = 20;
+  localparam MSG_LEN = 17;
   reg [4:0] rom_idx;
   reg [7:0] rom_byte;
   always @(*) begin
     case (rom_idx)
       5'd0:  rom_byte = "H";
-      5'd1:  rom_byte = "E";
-      5'd2:  rom_byte = "L";
-      5'd3:  rom_byte = "L";
-      5'd4:  rom_byte = "O";
-      5'd5:  rom_byte = " ";
-      5'd6:  rom_byte = "F";
-      5'd7:  rom_byte = "R";
-      5'd8:  rom_byte = "O";
-      5'd9:  rom_byte = "M";
-      5'd10: rom_byte = " ";
-      5'd11: rom_byte = "S";
-      5'd12: rom_byte = "I";
-      5'd13: rom_byte = "L";
-      5'd14: rom_byte = "I";
-      5'd15: rom_byte = "C";
-      5'd16: rom_byte = "O";
-      5'd17: rom_byte = "N";
-      5'd18: rom_byte = "!";
+      5'd1:  rom_byte = "e";
+      5'd2:  rom_byte = "y";
+      5'd3:  rom_byte = ",";
+      5'd4:  rom_byte = " ";
+      5'd5:  rom_byte = "i";
+      5'd6:  rom_byte = "t";
+      5'd7:  rom_byte = 8'h27; // "'"
+      5'd8:  rom_byte = "s";
+      5'd9:  rom_byte = " ";
+      5'd10: rom_byte = "P";
+      5'd11: rom_byte = "r";
+      5'd12: rom_byte = "a";
+      5'd13: rom_byte = "n";
+      5'd14: rom_byte = "a";
+      5'd15: rom_byte = "y";
       default: rom_byte = " ";
     endcase
   end

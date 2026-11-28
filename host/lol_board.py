@@ -9,7 +9,7 @@ Copy to the board (e.g. `mpremote cp lol_board.py :`), then in the REPL:
     send("Hello, world")    # each character is flashed, then echoed back
     mode(LOOP)
     store("SOS")            # up to 12 characters, repeated forever
-    mode(DEMO)              # built-in "HELLO FROM SILICON!"
+    mode(DEMO)              # built-in "Hey, it's Pranay "
 
 Pins (from the TT ETR demo board pin map):
     ui_in[3]  = chip UART RX  <- RP2350 GPIO20 (UART1 TX)

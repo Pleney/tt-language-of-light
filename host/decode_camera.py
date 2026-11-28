@@ -130,7 +130,7 @@ def self_test():
         return [1] + d + [sum(d) % 2, 0, 0, 0]  # + 1 idle symbol, like the chip
 
     stream = [0] * 5
-    for ch in "HELLO FROM SILICON!":
+    for ch in "Hey, it's Pranay":
         stream += frame_bits(ord(ch))
 
     dec, out, t = LightDecoder(T), "", 0.0
@@ -140,7 +140,7 @@ def self_test():
             out += chr(r)
         t += 1 / 30 + random.uniform(-0.004, 0.004)
     print("self-test decoded:", repr(out))
-    assert out == "HELLO FROM SILICON!"
+    assert out == "Hey, it's Pranay"
 
 
 if __name__ == "__main__":
