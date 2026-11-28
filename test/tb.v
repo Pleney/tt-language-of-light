@@ -27,8 +27,16 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
+  // Named copies of individual pins, so the test can wait on their edges
+  wire light   = uo_out[0];
+  wire symclk  = uo_out[1];
+  wire busy    = uo_out[2];
+  wire first   = uo_out[3];
+  wire uart_tx = uo_out[4];
+  wire ir      = uo_out[5];
+
   // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  tt_um_pranay_lol user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST

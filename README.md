@@ -1,5 +1,15 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
+# Language of Light
+
+Turns text into flashes of light that a phone camera or webcam can read. Built for Tiny Tapeout GF180 (1 tile, 10 MHz).
+
+- Datasheet: [docs/info.md](docs/info.md)
+- Chip: `src/project.v`, `src/uart.v`
+- Tests: `test/test.py` (9 cocotb tests, top-level pins only, so they also run at gate level)
+- PC camera receiver: `host/decode_camera.py` (`python host/decode_camera.py --self-test` to check it)
+- Demo board helper: `host/lol_board.py` (MicroPython)
+
 # Tiny Tapeout Verilog Project Template
 
 - [Read the documentation for project](docs/info.md)
